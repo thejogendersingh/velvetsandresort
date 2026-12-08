@@ -1,13 +1,14 @@
-import logo from '../../assets/logo-hvh.webp';
+import { BrandLogo } from '../common/BrandLogo';
+import { RESORT, getWhatsAppUrl } from '../../config/resort';
 
 export function Footer() {
-  const whatsappNumber = '+91 77348 62004';
+  const whatsappNumber = RESORT.phoneDisplay;
 
-  const whatsappUrl =
-    'https://wa.me/917734862004?text=Hello,%20I%20want%20to%20enquire%20about%20Hotel%20Vasudha%20Heritage%20Jaisalmer.';
+  const whatsappUrl = getWhatsAppUrl(
+    `Hello ${RESORT.name}, I would like to enquire about Swiss Tent booking at Sam Sand Dunes, Jaisalmer.`
+  );
 
-  const mapQuery =
-    'A-154, Laxmi Chand Sanwal Colony, District court Road, Jaisalmer, Rajasthan – 345001';
+  const mapQuery = RESORT.fullAddress;
 
   const googleMapsUrl =
     'https://www.google.com/maps/search/?api=1&query=' +
@@ -57,16 +58,7 @@ export function Footer() {
           <div className="md:col-span-5">
 
             <div className="mb-5">
-              <img
-                src={logo}
-                alt="Hotel Vasudha Heritage"
-                className="
-                  h-10
-                  w-auto
-                  object-contain
-                  sm:h-12
-                "
-              />
+              <BrandLogo variant="dark" />
             </div>
 
             <p
@@ -80,9 +72,10 @@ export function Footer() {
                 sm:text-[13.5px]
               "
             >
-              A refined Jaisalmer stay and travel experience rooted in
-              Rajasthan's heritage. Comfortable stays, desert experiences,
-              and dedicated travel across the Thar.
+              An authentic desert camp resort nestled in the golden dunes of Sam,
+              Jaisalmer. Featuring 18 AC Swiss Tents (10 with Mini Fridge &amp; 8
+              Classic AC Tents), camel &amp; jeep safaris, and Rajasthani folk
+              evenings under the Thar stars.
             </p>
 
             <span
@@ -97,7 +90,7 @@ export function Footer() {
                 text-[#C99A5B]
               "
             >
-              STAY • TOURS • CAR RENTAL
+              18 AC SWISS TENTS • DESERT SAFARI • CULTURAL NIGHTS
             </span>
 
           </div>
@@ -133,44 +126,44 @@ export function Footer() {
               >
                 <li>
                   <a
-                    href="#stay"
+                    href="/#stay"
                     className="transition-colors duration-300 hover:text-[#C99A5B]"
                   >
-                    Stay & Rooms
+                    18 AC Swiss Tents
                   </a>
                 </li>
 
                 <li>
                   <a
-                    href="#experiences"
+                    href="/#experiences"
                     className="transition-colors duration-300 hover:text-[#C99A5B]"
                   >
-                    Vasudha Experiences
+                    Desert Safari &amp; Folk Night
                   </a>
                 </li>
 
                 <li>
                   <a
-                    href="#tours"
+                    href="/#tours"
                     className="transition-colors duration-300 hover:text-[#C99A5B]"
                   >
-                    Jaisalmer Tours
+                    Camp Packages
                   </a>
                 </li>
 
                 <li>
                   <a
-                    href="#car-rental"
-                    className="transition-colors duration-300 hover:text-[#C99A5B]"
+                    href="/#book-on"
+                    className="transition-colors duration-300 hover:text-[#6E2E26]"
                   >
-                    Car Rental
+                    Book Online Partners
                   </a>
                 </li>
 
                 <li>
                   <a
-                    href="#gallery"
-                    className="transition-colors duration-300 hover:text-[#C99A5B]"
+                    href="/#gallery"
+                    className="transition-colors duration-300 hover:text-[#6E2E26]"
                   >
                     Gallery
                   </a>
@@ -269,7 +262,7 @@ export function Footer() {
                 </span>
 
                 <a
-                  href="mailto:hotelvasudhaheritage@gmail.com"
+                  href={`mailto:${RESORT.email}`}
                   className="
                     font-sans
                     text-[13px]
@@ -279,7 +272,7 @@ export function Footer() {
                     hover:text-[#C99A5B]
                   "
                 >
-                  hotelvasudhaheritage@gmail.com
+                  {RESORT.email}
                 </a>
 
               </div>
@@ -313,8 +306,7 @@ export function Footer() {
                     text-[#241C17]/70
                   "
                 >
-                  A-154, Laxmi Chand Sanwal Colony, District court Road,
-                  Jaisalmer, Rajasthan – 345001
+                  {RESORT.fullAddress}
                 </p>
 
               </div>
@@ -372,7 +364,7 @@ export function Footer() {
                   sm:text-[32px]
                 "
               >
-                Find Hotel Vasudha Heritage in Jaisalmer
+                Find {RESORT.name} at Sam Sand Dunes
               </h3>
 
             </div>
@@ -439,7 +431,7 @@ export function Footer() {
           >
 
             <iframe
-              title="Hotel Vasudha Heritage Location Map"
+              title={`${RESORT.name} Location Map`}
               src={mapEmbedUrl}
               width="100%"
               height="100%"
@@ -481,7 +473,7 @@ export function Footer() {
                   text-[#C99A5B]
                 "
               >
-                HOTEL VASUDHA HERITAGE
+                {RESORT.name.toUpperCase()}
               </span>
 
               <span
@@ -493,7 +485,7 @@ export function Footer() {
                   text-[#241C17]
                 "
               >
-                Rajasthan, India
+                Sam Sand Dunes, Jaisalmer
               </span>
 
             </div>
@@ -531,7 +523,7 @@ export function Footer() {
               text-[#241C17]/55
             "
           >
-            © Hotel Vasudha Heritage. All Rights Reserved. • Designed & Developed by{" "}
+            © {new Date().getFullYear()} {RESORT.name}. All Rights Reserved. • Designed &amp; Developed by{' '}
             <a
               href="https://truqod.com"
               target="_blank"
@@ -552,7 +544,7 @@ export function Footer() {
               text-[#C99A5B]
             "
           >
-            JAISALMER • RAJASTHAN
+            SAM SAND DUNES • JAISALMER • RAJASTHAN
           </p>
 
         </div>

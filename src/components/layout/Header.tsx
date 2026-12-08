@@ -2,16 +2,17 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-import logo from '../../assets/logo-hvh.webp';
-import logoWhite from '../../assets/logo-hvh-white.webp';
+import { BrandLogo } from '../common/BrandLogo';
+import { RESORT, getWhatsAppUrl } from '../../config/resort';
 
 const navLinks = [
-  { name: 'STAY', href: '/hotel', hash: '#stay' },
-  { name: 'TOURS', href: '/tour', hash: '#tours' },
-  { name: 'CAR RENTAL', href: '/car-rental', hash: '#car-rental' },
-  { name: 'EXPERIENCES', href: '/#experiences', hash: '#experiences' },
-  { name: 'GALLERY', href: '/#gallery', hash: '#gallery' },
-  { name: 'CONTACT', href: '/contact', hash: '#contact' },
+  { name: 'ABOUT', href: '#about', hash: '#about' },
+  { name: 'SWISS TENTS', href: '#stay', hash: '#stay' },
+  { name: 'BOOK ON', href: '#book-on', hash: '#book-on' },
+  { name: 'ENTERTAINMENT', href: '#entertainment', hash: '#entertainment' },
+  { name: 'SAFARI', href: '#experiences', hash: '#experiences' },
+  { name: 'GALLERY', href: '#gallery', hash: '#gallery' },
+  { name: 'CONTACT', href: '#contact', hash: '#contact' },
 ];
 
 export function Header() {
@@ -44,8 +45,9 @@ export function Header() {
     };
   }, [mobileMenuOpen]);
 
-  const whatsappLink =
-    'https://wa.me/917734862004?text=Hello,%20I%20would%20like%20to%20reserve%20a%20stay%20at%20Hotel%20Vasudha%20Heritage%20Jaisalmer.';
+  const whatsappLink = getWhatsAppUrl(
+    `Hello ${RESORT.name}, I would like to reserve an AC Swiss Tent at Sam Sand Dunes, Jaisalmer.`
+  );
 
   const mobileDrawer = (
     <>
@@ -175,11 +177,7 @@ export function Header() {
 
             <div>
               <Link to="/" onClick={() => setMobileMenuOpen(false)}>
-                <img
-                  src={logo}
-                  alt="Hotel Vasudha Heritage"
-                  className="h-8 sm:h-9 w-auto object-contain"
-                />
+                <BrandLogo variant="dark" compact />
               </Link>
             </div>
 
@@ -219,7 +217,7 @@ export function Header() {
               <span className="w-6 h-px bg-[#C99A5B]" />
 
               <span className="font-sans text-[7px] tracking-[0.3em] uppercase text-[#C99A5B]">
-                HOTEL VASUDHA HERITAGE
+                {RESORT.name.toUpperCase()}
               </span>
             </div>
 
@@ -307,7 +305,7 @@ export function Header() {
                 </span>
 
                 <a
-                  href="tel:+917734862004"
+                  href={RESORT.phoneHref}
                   className="
                     font-sans
                     text-[12px]
@@ -318,12 +316,12 @@ export function Header() {
                     transition-colors
                   "
                 >
-                  +91 77348 62004
+                  {RESORT.phoneDisplay}
                 </a>
               </div>
 
               <span className="font-serif text-[10px] italic text-[#8A6A4A]">
-                HVH
+                VSR
               </span>
             </div>
 
@@ -386,15 +384,7 @@ export function Header() {
 
           {/* LOGO */}
           <Link to="/" className="flex items-center">
-            <img
-              src={showSolidHeader ? logo : logoWhite}
-              alt="Hotel Vasudha Heritage"
-              className={`w-auto object-contain transition-all duration-300 ${
-                !showSolidHeader
-                  ? 'h-11 sm:h-12 md:h-14 lg:h-[54px]'
-                  : 'h-10 sm:h-11 md:h-12 lg:h-[48px]'
-              }`}
-            />
+            <BrandLogo variant={showSolidHeader ? 'dark' : 'light'} />
           </Link>
 
           {/* DESKTOP NAV */}
@@ -430,7 +420,7 @@ export function Header() {
               className="hidden sm:inline-block"
             >
               <button className="bg-[#C99A5B] hover:bg-[#A95F3D] text-white text-[10px] sm:text-[11px] font-sans font-medium tracking-[0.2em] uppercase px-5 sm:px-6 py-2.5 rounded-[2px] transition-all duration-300">
-                BOOK YOUR STAY
+                BOOK YOUR TENT
               </button>
             </a>
 

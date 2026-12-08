@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hotelvasudhaheritage.com/sitemap.xml
-
+Sitemap: https://velvetsandresort.com/sitemap.xml

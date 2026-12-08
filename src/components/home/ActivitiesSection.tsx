@@ -1,111 +1,48 @@
-import {
-  Footprints,
-  Tent,
-  UtensilsCrossed,
-  Waves,
-  Trees,
-  ShieldAlert,
-  Building2,
-  Sparkles,
-  Home,
-  Mountain,
-  Flame,
-  Compass,
-  Castle,
-  Camera,
-} from 'lucide-react';
-
+import { ArrowUpRight } from 'lucide-react';
 import camelRideImg from '../../assets/places/camel-ride.webp';
-import campStayImg from '../../assets/places/camp-stay.webp';
-import dinnerDunesImg from '../../assets/places/dinner-dunes.webp';
 import jeepSafariImg from '../../assets/places/jeep-safari.webp';
-import gadisarLakeImg from '../../assets/places/gadisar-lake.webp';
-import desertParkImg from '../../assets/places/desert-park.webp';
-import warMuseumImg from '../../assets/places/war-museum.webp';
-import havelisImg from '../../assets/places/havelis.webp';
-import jainTempleImg from '../../assets/places/jain-temple.webp';
-import villageTourImg from '../../assets/places/village-tour.webp';
-import badaBaghImg from '../../assets/places/bada-bagh.webp';
-import tanotMataImg from '../../assets/places/tanot-mata.webp';
+import sunsetPhotoImg from '../../assets/places/sunset-photo.webp';
 import kuldharaImg from '../../assets/places/kuldhara.webp';
 import jaisalmerFortImg from '../../assets/places/jaisalmer-fort.webp';
-import sunsetPhotoImg from '../../assets/places/sunset-photo.webp';
+import gadisarLakeImg from '../../assets/places/gadisar-lake.webp';
+import { RESORT, getWhatsAppUrl } from '../../config/resort';
 
-const activities = [
+const experiences = [
   {
-    title: 'JAISALMER FORT',
-    icon: Castle,
-    image: jaisalmerFortImg,
-  },
-  {
-    title: 'CAMEL RIDE',
-    icon: Footprints,
+    tag: 'SIGNATURE SAFARI',
+    title: 'Sunset Camel Safari',
+    subtitle: 'Ride across the golden Sam Sand Dunes at sunset and sunrise.',
     image: camelRideImg,
   },
   {
-    title: 'JEEP SAFARI',
-    icon: Compass,
+    tag: 'THRILLING ADVENTURE',
+    title: '4x4 Jeep Dune Bashing',
+    subtitle: 'High-energy open-jeep safari over towering desert dunes.',
     image: jeepSafariImg,
   },
   {
-    title: 'CAMP STAY',
-    icon: Tent,
-    image: campStayImg,
+    tag: 'GOLDEN HOUR',
+    title: 'Sunset Point & Photography',
+    subtitle: 'Uninterrupted panoramic views of the Thar Desert horizon.',
+    image: sunsetPhotoImg,
   },
   {
-    title: 'DINNER ON DUNES',
-    icon: UtensilsCrossed,
-    image: dinnerDunesImg,
-  },
-  {
-    title: 'HAVELIS OF JAISALMER',
-    icon: Building2,
-    image: havelisImg,
-  },
-  {
-    title: 'GADISAR LAKE',
-    icon: Waves,
-    image: gadisarLakeImg,
-  },
-  {
-    title: 'KULDHARA VILLAGE',
-    icon: Compass,
+    tag: 'HERITAGE EXCURSION',
+    title: 'Kuldhara Haunted Village',
+    subtitle: 'Explore the historic 13th-century abandoned village near Sam.',
     image: kuldharaImg,
   },
   {
-    title: 'BADA BAGH',
-    icon: Mountain,
-    image: badaBaghImg,
+    tag: 'ROYAL LANDMARK',
+    title: 'Jaisalmer Fort (Sonar Quila)',
+    subtitle: 'Guided sightseeing of the iconic living golden fort & havelis.',
+    image: jaisalmerFortImg,
   },
   {
-    title: 'JAIN TEMPLES',
-    icon: Sparkles,
-    image: jainTempleImg,
-  },
-  {
-    title: 'TANOT MATA TEMPLE',
-    icon: Flame,
-    image: tanotMataImg,
-  },
-  {
-    title: 'DESERT NATIONAL PARK',
-    icon: Trees,
-    image: desertParkImg,
-  },
-  {
-    title: 'WAR MUSEUM',
-    icon: ShieldAlert,
-    image: warMuseumImg,
-  },
-  {
-    title: 'VILLAGE TOURS',
-    icon: Home,
-    image: villageTourImg,
-  },
-  {
-    title: 'SUNSET PHOTOGRAPHY',
-    icon: Camera,
-    image: sunsetPhotoImg,
+    tag: 'SCENIC OASIS',
+    title: 'Gadisar Lake & City Tour',
+    subtitle: 'Peaceful sandstone pavilions and heritage city exploration.',
+    image: gadisarLakeImg,
   },
 ];
 
@@ -113,236 +50,64 @@ export function ActivitiesSection() {
   return (
     <section
       id="experiences"
-      className="
-        relative
-        overflow-hidden
-        bg-[#F7F2E8]
-        pt-14
-        sm:pt-18
-        md:pt-20
-        lg:pt-24
-        pb-8
-        sm:pb-10
-        lg:pb-12
-      "
+      className="relative overflow-hidden bg-[#F7F2E8] py-16 sm:py-20 lg:py-24"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.028]">
-        <svg
-          className="w-full h-full"
-          viewBox="0 0 800 800"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle cx="400" cy="400" r="270" stroke="#C99A5B" />
-          <circle cx="400" cy="400" r="215" stroke="#C99A5B" />
-          <circle cx="400" cy="400" r="155" stroke="#C99A5B" />
-
-          <path
-            d="M400 130C430 205 495 270 570 300C495 330 430 395 400 470C370 395 305 330 230 300C305 270 370 205 400 130Z"
-            stroke="#C99A5B"
-          />
-
-          <path
-            d="M130 400C205 370 270 305 300 230C330 305 395 370 470 400C395 430 330 495 300 570C270 495 205 430 130 400Z"
-            stroke="#C99A5B"
-          />
-        </svg>
-      </div>
-
-      {/* Header */}
-      <div
-        className="
-          relative
-          w-[90%]
-          sm:w-[88%]
-          md:w-[86%]
-          max-w-7xl
-          mx-auto
-          text-center
-          mb-9
-          sm:mb-12
-          md:mb-14
-        "
-      >
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <span className="w-7 sm:w-10 h-px bg-[#C99A5B]/45" />
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C99A5B]" />
-          <span className="w-7 sm:w-10 h-px bg-[#C99A5B]/45" />
+      <div className="mx-auto w-[92%] max-w-[1380px]">
+        {/* Centered Header */}
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <span className="mb-2.5 block font-sans text-[10px] font-semibold uppercase tracking-[0.3em] text-[#C99A5B]">
+            DESERT SAFARIS &amp; ACTIVITIES
+          </span>
+          <h2 className="font-serif text-[34px] sm:text-[44px] md:text-[50px] font-normal leading-[1.1] text-[#241C17]">
+            Explore Sam Sand Dunes &amp; Jaisalmer
+          </h2>
+          <p className="mt-3 font-sans text-[13.5px] font-light leading-[1.75] text-[#666]">
+            From peaceful sunset camel treks and thrilling 4x4 jeep dune bashing to historic Jaisalmer sightseeing, we arrange every desert adventure seamlessly.
+          </p>
         </div>
 
-        <span
-          className="
-            font-sans
-            text-[9px]
-            sm:text-[10px]
-            md:text-[11px]
-            tracking-[0.28em]
-            sm:tracking-[0.32em]
-            uppercase
-            font-bold
-            text-[#C99A5B]
-            mb-2.5
-            block
-          "
-        >
-          HOTEL VASUDHA HERITAGE
-        </span>
-
-        <h2
-          className="
-            font-serif
-            text-[#241C17]
-            font-normal
-            text-[30px]
-            sm:text-[38px]
-            md:text-[44px]
-            lg:text-[50px]
-            leading-[1.15]
-          "
-        >
-          Explore Jaisalmer
-        </h2>
-
-        <div className="flex items-center justify-center gap-3 mt-4">
-          <span className="w-7 sm:w-10 h-px bg-[#C99A5B]/45" />
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C99A5B]" />
-          <span className="w-7 sm:w-10 h-px bg-[#C99A5B]/45" />
-        </div>
-      </div>
-
-      {/* Activities Grid */}
-      <div
-        className="
-          relative
-          w-full
-          px-4
-          sm:px-5
-          md:px-6
-          lg:px-0
-
-          grid
-          grid-cols-1
-          sm:grid-cols-3
-          lg:grid-cols-5
-
-          gap-3
-          sm:gap-2
-          lg:gap-[2px]
-        "
-      >
-        {activities.map((item, idx) => {
-          const IconComp = item.icon;
-
-          const waUrl = `https://wa.me/917734862004?text=Hello%20Hotel%20Vasudha%20Heritage,%20I%20am%20interested%20in%20booking%20the%20${encodeURIComponent(
-            item.title
-          )}%20tour.`;
-
-          return (
+        {/* Balanced 3x2 Large Visual Card Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {experiences.map((exp) => (
             <a
-              key={idx}
-              href={waUrl}
+              key={exp.title}
+              href={getWhatsAppUrl(
+                `Hello ${RESORT.name}, I would like to enquire about ${exp.title} at Sam Sand Dunes.`
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="
-                group
-                relative
-                h-[220px]
-                sm:h-[240px]
-                md:h-[260px]
-                lg:h-[280px]
-                overflow-hidden
-                bg-[#241C17]
-                block
-              "
+              className="group overflow-hidden rounded-none border border-[#C99A5B]/20 bg-white shadow-[0_12px_32px_rgba(36,28,23,0.06)] transition-all duration-300 hover:border-[#C99A5B]/60 hover:-translate-y-1 flex flex-col"
             >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="
-                  w-full
-                  h-full
-                  object-cover
-                  transition-all
-                  duration-700
-                  ease-out
-                  group-hover:scale-110
-                  brightness-90
-                  group-hover:brightness-100
-                "
-                loading="lazy"
-              />
+              <div className="relative h-[240px] sm:h-[260px] overflow-hidden bg-[#241C17]">
+                <img
+                  src={exp.image}
+                  alt={exp.title}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                <span className="absolute top-4 left-4 bg-white/95 px-3 py-1 font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-[#241C17]">
+                  {exp.tag}
+                </span>
+              </div>
 
-              <div
-                className="
-                  absolute
-                  inset-0
-                  bg-gradient-to-t
-                  from-[#140E0A]/90
-                  via-[#140E0A]/30
-                  to-transparent
-                  transition-opacity
-                  duration-500
-                  group-hover:from-[#140E0A]/95
-                "
-              />
-
-              <div
-                className="
-                  absolute
-                  inset-0
-                  p-5
-                  flex
-                  flex-col
-                  justify-end
-                  items-center
-                  text-center
-                "
-              >
-                <div
-                  className="
-                    w-9
-                    h-9
-                    rounded-full
-                    bg-white/10
-                    backdrop-blur-sm
-                    border
-                    border-white/20
-                    flex
-                    items-center
-                    justify-center
-                    text-[#E2BA7E]
-                    mb-2.5
-                    transition-all
-                    duration-300
-                    group-hover:scale-110
-                    group-hover:bg-[#C99A5B]
-                    group-hover:text-white
-                  "
-                >
-                  <IconComp size={16} strokeWidth={1.5} />
+              <div className="p-6 flex items-end justify-between gap-4 flex-1">
+                <div>
+                  <h3 className="font-serif text-[24px] font-normal text-[#241C17] leading-snug group-hover:text-[#A95F3D] transition-colors">
+                    {exp.title}
+                  </h3>
+                  <p className="mt-1.5 font-sans text-[12.5px] font-light leading-relaxed text-[#666]">
+                    {exp.subtitle}
+                  </p>
                 </div>
 
-                <h3
-                  className="
-                    font-sans
-                    text-[11px]
-                    sm:text-[11.5px]
-                    font-bold
-                    tracking-[0.2em]
-                    uppercase
-                    text-white
-                    transition-colors
-                    duration-300
-                    group-hover:text-[#E2BA7E]
-                  "
-                >
-                  {item.title}
-                </h3>
+                <span className="shrink-0 flex h-9 w-9 items-center justify-center rounded-full border border-[#C99A5B]/35 bg-[#FAF5EC] text-[#C99A5B] group-hover:bg-[#C99A5B] group-hover:text-white transition-colors">
+                  <ArrowUpRight size={15} />
+                </span>
               </div>
             </a>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

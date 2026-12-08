@@ -25,12 +25,12 @@ const galleryCaptions = [
   'Private Chauffeur Fleet & Luxury Desert Transfers',
   'Golden City Sightseeing & Architectural Marvels',
   'Authentic Sam Dunes Experience & Memories',
-  'Hotel Vasudha Heritage Signature Desert Moments',
+  'Velvet Sand Resort Signature Desert Moments',
 ];
 
 const galleryItems = galleryImages.map((img, i) => ({
   image: img,
-  alt: galleryCaptions[i] || `Hotel Vasudha Heritage Jaisalmer Gallery Image ${i + 1}`,
+  alt: galleryCaptions[i] || `Velvet Sand Resort Sam Sand Dunes Gallery Image ${i + 1}`,
 }));
 
 export function Gallery() {
@@ -73,7 +73,7 @@ export function Gallery() {
         >
           <defs>
             <pattern
-              id="vasudhaGalleryPattern"
+              id="velvetGalleryPattern"
               width="150"
               height="150"
               patternUnits="userSpaceOnUse"
@@ -129,7 +129,7 @@ export function Gallery() {
           <rect
             width="100%"
             height="100%"
-            fill="url(#vasudhaGalleryPattern)"
+            fill="url(#velvetGalleryPattern)"
           />
         </svg>
       </div>
@@ -143,7 +143,7 @@ export function Gallery() {
         <div className="mb-9 text-center sm:mb-11">
 
           <span className="mb-2.5 block font-sans text-[9px] font-semibold uppercase tracking-[0.3em] text-[#C99A5B] sm:text-[10px]">
-            HOTEL VASUDHA HERITAGE
+            VELVET SAND RESORT
           </span>
 
           <h2 className="font-serif text-[36px] font-normal leading-none text-[#241C17] sm:text-[43px] md:text-[48px]">

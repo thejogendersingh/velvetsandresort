@@ -1,536 +1,111 @@
 import { useState, useEffect } from 'react';
-import {
-  MessageSquareText,
-  Car,
-  Hotel,
-  Map,
-  X,
-  ArrowUpRight,
-  ChevronUp,
-} from 'lucide-react';
+import { Compass, PhoneCall, Tent, Flame, Package, Image as ImageIcon, MessageCircle, X } from 'lucide-react';
+import { RESORT, getWhatsAppUrl } from '../../config/resort';
 
 export function FloatingBooking() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [exploreOpen, setExploreOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
-  const waNumber = '917734862004';
+  useEffect(() => {
+    const onScroll = () => {
+      setIsVisible(window.scrollY > 180);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const options = [
-    {
-      label: 'Hotel Booking',
-      sub: 'Rooms & Suites',
-      icon: Hotel,
-      msg: 'Hello Hotel Vasudha Heritage, I am interested in booking a hotel room.',
-    },
-    {
-      label: 'Car Rental',
-      sub: 'Travel in Rajasthan',
-      icon: Car,
-      msg: 'Hello Hotel Vasudha Heritage, I would like to inquire about Car Rental services.',
-    },
-    {
-      label: 'Jaisalmer Tours',
-      sub: 'Packages & Experiences',
-      icon: Map,
-      msg: 'Hello Hotel Vasudha Heritage, I want to know more about your Jaisalmer Tours and Packages.',
-    },
+  const exploreLinks = [
+    { label: 'Relax in Our Camp', href: '/#about', icon: Compass },
+    { label: '18 AC Swiss Tents', href: '/#stay', icon: Tent },
+    { label: 'Book Online Partners', href: '/#book-on', icon: Package },
+    { label: 'Folk Night & Safari', href: '/#entertainment', icon: Flame },
+    { label: 'Camp Gallery', href: '/#gallery', icon: ImageIcon },
   ];
 
-  const whatsappUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    'Hello Hotel Vasudha Heritage, I would like to plan my Jaisalmer trip.'
-  )}`;
-
-  /* =========================================================
-     SHOW FLOATING BOOKING AFTER HERO IS 50% SCROLLED
-     ========================================================= */
-  useEffect(() => {
-    const checkHeroPosition = () => {
-      // Hero is the first section on the page
-      const hero = document.querySelector('main section');
-
-      if (!hero) return;
-
-      const rect = hero.getBoundingClientRect();
-      const heroHeight = rect.height;
-
-      // Floating appears when half of Hero has moved above viewport
-      const halfHeroPassed = rect.bottom <= heroHeight / 2;
-
-      setIsVisible(halfHeroPassed);
-
-      // Close panel automatically when floating disappears
-      if (!halfHeroPassed) {
-        setIsOpen(false);
-      }
-    };
-
-    checkHeroPosition();
-
-    window.addEventListener('scroll', checkHeroPosition, {
-      passive: true,
-    });
-
-    window.addEventListener('resize', checkHeroPosition);
-
-    return () => {
-      window.removeEventListener('scroll', checkHeroPosition);
-      window.removeEventListener('resize', checkHeroPosition);
-    };
-  }, []);
+  const whatsappUrl = getWhatsAppUrl(
+    `Hello ${RESORT.name}, I would like to book an AC Swiss Tent at Sam Sand Dunes, Jaisalmer.`
+  );
 
   return (
     <div
-      className={`
-        fixed
-        right-0
-        top-1/2
-        -translate-y-1/2
-        z-[60]
-
-        transition-all
-        duration-500
-        ease-out
-
-        ${
-          isVisible
-            ? 'opacity-100 translate-x-0 pointer-events-auto'
-            : 'opacity-0 translate-x-5 pointer-events-none'
-        }
-      `}
+      className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] transition-all duration-400 ${
+        isVisible
+          ? 'opacity-100 translate-y-0 pointer-events-auto'
+          : 'opacity-0 translate-y-6 pointer-events-none'
+      }`}
     >
-      {/* =====================================================
-          OPEN PANEL
-          ===================================================== */}
-      <div
-        className={`
-          absolute
-          right-[36px]
-          sm:right-[42px]
-          top-1/2
-          -translate-y-1/2
-
-          w-[275px]
-          sm:w-[315px]
-
-          max-w-[calc(100vw-50px)]
-
-          bg-white
-
-          border
-          border-[#E3D4BC]
-
-          rounded-l-[8px]
-
-          shadow-[-10px_14px_38px_rgba(36,28,23,0.16)]
-
-          overflow-hidden
-
-          transition-all
-          duration-300
-          ease-out
-
-          ${
-            isOpen
-              ? 'opacity-100 translate-x-0 scale-100 pointer-events-auto'
-              : 'opacity-0 translate-x-3 scale-[0.98] pointer-events-none'
-          }
-        `}
-      >
-        {/* ===================================================
-            PANEL HEADER
-            =================================================== */}
-        <div className="relative bg-[#F0D8AE] px-5 py-5 sm:px-6 sm:py-6">
-          <div
-            className="
-              absolute
-              right-[-30px]
-              top-[-35px]
-              w-[110px]
-              h-[110px]
-              rounded-full
-              border
-              border-[#A97B43]/15
-              pointer-events-none
-            "
-          />
-
-          <div className="relative">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <span
-                  className="
-                    block
-                    font-sans
-                    text-[8px]
-                    sm:text-[9px]
-                    tracking-[0.28em]
-                    uppercase
-                    text-[#765633]
-                    font-bold
-                    mb-2
-                  "
-                >
-                  HOTEL VASUDHA HERITAGE
-                </span>
-
-                <h3
-                  className="
-                    font-serif
-                    text-[25px]
-                    sm:text-[30px]
-                    text-[#241C17]
-                    font-normal
-                    leading-none
-                  "
-                >
-                  Plan Your Trip
-                </h3>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close trip planner"
-                className="
-                  shrink-0
-                  w-7
-                  h-7
-                  flex
-                  items-center
-                  justify-center
-                  text-[#241C17]
-                  hover:text-[#A97B43]
-                  transition-colors
-                "
-              >
-                <X
-                  size={19}
-                  strokeWidth={1.7}
-                />
-              </button>
-            </div>
-
-            <div
-              className="
-                w-8
-                h-[2px]
-                bg-[#A97B43]
-                mt-4
-                mb-3
-              "
-            />
-
-            <p
-              className="
-                font-sans
-                text-[11px]
-                sm:text-[12px]
-                text-[#665343]
-                leading-5
-              "
+      {/* Quick Explore Popover above bottom nav */}
+      {exploreOpen && (
+        <div className="mb-3 w-[250px] sm:w-[270px] mx-auto rounded-2xl border border-[#C99A5B]/35 bg-white/95 backdrop-blur-xl p-3 shadow-[0_18px_45px_rgba(36,28,23,0.16)] text-[#241C17]">
+          <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-[#241C17]/10">
+            <span className="font-sans text-[9.5px] font-semibold uppercase tracking-[0.22em] text-[#C99A5B]">
+              Explore Resort
+            </span>
+            <button
+              type="button"
+              onClick={() => setExploreOpen(false)}
+              aria-label="Close explore menu"
+              className="text-[#241C17]/60 hover:text-[#241C17]"
             >
-              Let's make your Jaisalmer journey special.
-            </p>
+              <X size={14} />
+            </button>
+          </div>
+          <div className="space-y-1">
+            {exploreLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setExploreOpen(false)}
+                  className="flex items-center gap-2.5 rounded-xl px-3 py-2 font-sans text-[12px] text-[#241C17]/85 hover:bg-[#FAF5EC] hover:text-[#C99A5B] transition-colors"
+                >
+                  <Icon size={14} className="text-[#C99A5B]" />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
           </div>
         </div>
+      )}
 
-        {/* ===================================================
-            SERVICES
-            =================================================== */}
-        <div className="px-4 sm:px-5 bg-white">
-          {options.map((opt, index) => {
-            const Icon = opt.icon;
-
-            return (
-              <a
-                key={index}
-                href={`https://wa.me/${waNumber}?text=${encodeURIComponent(
-                  opt.msg
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="
-                  group
-                  flex
-                  items-center
-                  gap-3
-                  py-4
-                  border-b
-                  border-[#E8DCCB]
-                  transition-colors
-                  duration-200
-                  hover:bg-[#FCF9F4]
-                "
-              >
-                <div
-                  className="
-                    w-9
-                    h-9
-                    sm:w-10
-                    sm:h-10
-                    shrink-0
-                    rounded-full
-                    bg-[#F8EDDA]
-                    flex
-                    items-center
-                    justify-center
-                    text-[#725536]
-                    transition-all
-                    duration-300
-                    group-hover:bg-[#C99A5B]
-                    group-hover:text-white
-                  "
-                >
-                  <Icon
-                    size={18}
-                    strokeWidth={1.5}
-                  />
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <span
-                    className="
-                      block
-                      font-sans
-                      text-[11px]
-                      sm:text-[13px]
-                      font-bold
-                      text-[#241C17]
-                      leading-tight
-                    "
-                  >
-                    {opt.label}
-                  </span>
-
-                  <span
-                    className="
-                      block
-                      font-sans
-                      text-[9px]
-                      sm:text-[10px]
-                      text-[#817365]
-                      mt-1
-                    "
-                  >
-                    {opt.sub}
-                  </span>
-                </div>
-
-                <ArrowUpRight
-                  size={15}
-                  strokeWidth={1.5}
-                  className="
-                    shrink-0
-                    text-[#A78B68]
-                    group-hover:text-[#C99A5B]
-                    transition-colors
-                  "
-                />
-              </a>
-            );
-          })}
-
-          {/* =================================================
-              WHATSAPP
-              ================================================= */}
-          <div className="py-4">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="
-                flex
-                items-center
-                justify-center
-                gap-2.5
-                w-full
-                bg-[#C99A5B]
-                hover:bg-[#A97B43]
-                text-white
-                py-3
-                rounded-[5px]
-                font-sans
-                text-[9px]
-                sm:text-[10px]
-                tracking-[0.15em]
-                uppercase
-                font-bold
-                transition-colors
-                duration-300
-              "
-            >
-              <MessageSquareText
-                size={17}
-                strokeWidth={1.6}
-              />
-
-              <span>Chat on WhatsApp</span>
-
-              <ArrowUpRight
-                size={14}
-                strokeWidth={1.6}
-              />
-            </a>
-
-            <div
-              className="
-                flex
-                items-center
-                justify-center
-                gap-2.5
-                mt-4
-              "
-            >
-              <span className="w-6 h-px bg-[#D9C7AD]" />
-
-              <span
-                className="
-                  font-sans
-                  text-[7px]
-                  tracking-[0.18em]
-                  uppercase
-                  text-[#817365]
-                "
-              >
-                We're here to help
-              </span>
-
-              <span className="w-6 h-px bg-[#D9C7AD]" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* =====================================================
-          FLOATING TAB
-          GOLD = WIDER
-          DARK = NARROWER
-          ===================================================== */}
-      <div
-        className="
-          flex
-          flex-col
-          items-end
-          w-[42px]
-          sm:w-[48px]
-        "
-      >
-        {/* Gold Button */}
+      {/* 2-Button Bottom Floating Bar: Explore + Contact */}
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C99A5B]/40 bg-white/95 backdrop-blur-xl p-1.5 shadow-[0_12px_34px_rgba(36,28,23,0.16)]">
         <button
           type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={
-            isOpen
-              ? 'Close trip planner'
-              : 'Open trip planner'
-          }
-          aria-expanded={isOpen}
-          className="
-            w-[42px]
-            sm:w-[48px]
-
-            h-[42px]
-            sm:h-[48px]
-
-            shrink-0
-
-            bg-[#C99A5B]
-            text-white
-
-            rounded-tl-[8px]
-            rounded-bl-[8px]
-
-            flex
-            items-center
-            justify-center
-
-            border
-            border-white/80
-
-            shadow-[-5px_6px_18px_rgba(36,28,23,0.20)]
-
-            transition-colors
-            duration-300
-
-            hover:bg-[#A97B43]
-          "
+          onClick={() => setExploreOpen((prev) => !prev)}
+          className={`inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.18em] transition-all ${
+            exploreOpen
+              ? 'bg-[#C99A5B] text-white'
+              : 'text-[#241C17] hover:bg-[#FAF5EC]'
+          }`}
         >
-          {isOpen ? (
-            <X
-              size={19}
-              strokeWidth={1.6}
-            />
-          ) : (
-            <MessageSquareText
-              size={20}
-              strokeWidth={1.5}
-            />
-          )}
+          <Compass size={14} />
+          <span>Explore</span>
         </button>
 
-        {/* Dark Vertical Tab */}
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Plan your trip"
-          className="
-            w-[36px]
-            sm:w-[42px]
+        <div className="h-5 w-px bg-[#241C17]/15" />
 
-            h-[115px]
-            sm:h-[145px]
-
-            shrink-0
-
-            bg-[#241C17]
-            text-white
-
-            rounded-bl-[8px]
-
-            flex
-            flex-col
-            items-center
-            justify-center
-            gap-3
-
-            shadow-[-5px_8px_20px_rgba(36,28,23,0.20)]
-
-            transition-colors
-            duration-300
-
-            hover:bg-[#33251C]
-          "
+        <a
+          href="#contact"
+          onClick={() => setExploreOpen(false)}
+          className="inline-flex items-center gap-2 rounded-full bg-[#241C17] hover:bg-[#C99A5B] text-white px-4 sm:px-5 py-2.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.18em] transition-colors"
         >
-          <span
-            className="
-              font-sans
-              text-[8px]
-              sm:text-[9px]
-              tracking-[0.17em]
-              uppercase
-              font-bold
-              whitespace-nowrap
-              leading-none
+          <PhoneCall size={14} />
+          <span>Contact</span>
+        </a>
 
-              [writing-mode:vertical-rl]
-              rotate-180
-            "
-          >
-            PLAN YOUR TRIP
-          </span>
-
-          <ChevronUp
-            size={13}
-            strokeWidth={1.6}
-            className={`
-              transition-transform
-              duration-300
-              ${isOpen ? 'rotate-180' : ''}
-            `}
-          />
-        </button>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp Booking"
+          className="inline-flex items-center justify-center rounded-full bg-[#C99A5B] hover:bg-[#A95F3D] text-white p-2.5 transition-colors"
+          title="Instant WhatsApp Booking"
+        >
+          <MessageCircle size={15} />
+        </a>
       </div>
     </div>
   );

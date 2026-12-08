@@ -1,73 +1,24 @@
-import { useEffect, useState } from 'react';
-import heroDesktopImg from '../../assets/places/hero-section-laptop-bigscreen-img.webp';
-import heroMobileImg from '../../assets/places/hero-section-mobile-img.webp';
+import { useState } from 'react';
+import heroDesktopImg from '../../assets/places/velvet-hero-desktop.jpg';
+import heroMobileImg from '../../assets/places/velvet-hero-mobile.jpg';
+import { getWhatsAppUrl, RESORT } from '../../config/resort';
 
 export function Hero() {
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [name, setName] = useState('');
+  const [checkIn, setCheckIn] = useState('');
+  const [tentType, setTentType] = useState('Luxury AC Tent (Mini Fridge)');
+  const [phone, setPhone] = useState('');
 
-  useEffect(() => {
-    let ticking = false;
-
-    const updateScroll = () => {
-      const scrollY = window.scrollY || window.pageYOffset;
-      const progress = Math.min(Math.max(scrollY / 420, 0), 1);
-      setScrollProgress(progress);
-      ticking = false;
-    };
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateScroll);
-        ticking = true;
-      }
-    };
-
-    updateScroll();
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', updateScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', updateScroll);
-    };
-  }, []);
-
-  // Subtle radius curve while scrolling down
-  const radius = 8 + scrollProgress * 34;
-  const translateY = scrollProgress * -18;
+  const handleQuickEnquiry = (e: React.FormEvent) => {
+    e.preventDefault();
+    const msg = `Hello ${RESORT.name}, Quick Booking Enquiry:\nName: ${name || 'Guest'}\nPhone: ${phone || 'Not provided'}\nCheck-in: ${checkIn || 'Flexible'}\nTent: ${tentType}`;
+    window.open(getWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+  };
 
   return (
-    <section
-      className="
-        relative
-        w-full
-        h-[100svh]
-        min-h-[100svh]
-        md:h-screen
-        md:min-h-screen
-        overflow-hidden
-        bg-[#FAF5EC]
-        z-10
-      "
-    >
-      {/* =========================================================
-          HERO BACKGROUND IMAGE (Single Iconic Rang Mahal Style)
-          ========================================================= */}
-      <div
-        className="
-          absolute
-          inset-0
-          overflow-hidden
-          will-change-transform
-        "
-        style={{
-          transform: `translate3d(0, ${translateY}px, 0)`,
-          borderBottomLeftRadius: `${radius}px`,
-          borderBottomRightRadius: `${radius}px`,
-        }}
-      >
-        {/* Desktop Image */}
+    <section className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#FAF5EC] z-10">
+      {/* Background Image */}
+      <div className="absolute inset-0 overflow-hidden">
         <div
           className="hidden md:block absolute inset-0 bg-cover bg-center"
           style={{
@@ -75,8 +26,6 @@ export function Hero() {
             backgroundPosition: 'center 45%',
           }}
         />
-
-        {/* Mobile Image */}
         <div
           className="block md:hidden absolute inset-0 bg-cover bg-center"
           style={{
@@ -84,199 +33,97 @@ export function Hero() {
             backgroundPosition: 'center center',
           }}
         />
-
-        {/* Cinematic Luminous Overlay preserving bright daylight while giving text contrast */}
-        <div
-          className="
-            absolute
-            inset-0
-            pointer-events-none
-            bg-gradient-to-b
-            from-black/30
-            via-transparent
-            to-black/35
-          "
-        />
+        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/35 via-black/15 to-black/50" />
       </div>
 
-      {/* =========================================================
-          CENTER CONTENT AREA (Exact Rang Mahal Minimalist Style)
-          ========================================================= */}
-      <div
-        className="
-          relative
-          z-20
-          w-full
-          h-full
-          flex
-          items-center
-          justify-center
-          px-5
-          sm:px-8
-          md:px-10
-          pt-12
-          sm:pt-16
-          md:pt-20
-          pb-20
-          sm:pb-24
-        "
-      >
-        <div
-          className="
-            w-full
-            max-w-[1000px]
-            mx-auto
-            text-center
-            flex
-            flex-col
-            items-center
-            justify-center
-          "
-        >
-          {/* Eyebrow */}
-          <span
-            className="
-              font-sans
-              text-[9px]
-              sm:text-[10px]
-              md:text-[11px]
-              tracking-[0.28em]
-              sm:tracking-[0.32em]
-              uppercase
-              font-semibold
-              text-white/95
-              drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]
-              mb-1.5
-              sm:mb-2
-            "
-          >
-            STAY AT
+      {/* Top Spacer for Fixed Header */}
+      <div className="h-20 sm:h-24" />
+
+      {/* Centered Minimalist Title */}
+      <div className="relative z-20 w-full px-5 sm:px-8 text-center my-auto py-8">
+        <div className="w-full max-w-[920px] mx-auto">
+          <span className="block font-sans text-[9.5px] sm:text-[10.5px] tracking-[0.3em] uppercase font-semibold text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] mb-2">
+            SAM SAND DUNES • JAISALMER, RAJASTHAN
           </span>
 
-          {/* Main Title */}
-          <h1
-            className="
-              font-serif
-              font-normal
-              uppercase
-              text-white
-              leading-[1.12]
-              tracking-[0.03em]
-              drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]
-
-              text-[24px]
-              sm:text-[32px]
-              md:text-[40px]
-              lg:text-[46px]
-              xl:text-[50px]
-
-              w-full
-              max-w-[760px]
-              mx-auto
-            "
-          >
-            HOTEL VASUDHA HERITAGE
+          <h1 className="font-serif font-normal uppercase text-white leading-[1.12] tracking-[0.03em] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] text-[30px] sm:text-[40px] md:text-[48px] lg:text-[54px]">
+            Velvet Sand Resort
           </h1>
 
-          {/* Subtitle */}
-          <p
-            className="
-              mt-2
-              sm:mt-2.5
-              md:mt-3
-
-              font-sans
-              font-light
-              text-white/90
-
-              text-[11.5px]
-              sm:text-[13px]
-              md:text-[14px]
-
-              tracking-[0.02em]
-              leading-normal
-
-              drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]
-
-              max-w-[460px]
-              mx-auto
-            "
-          >
-            A fresh way of living the Royal Life.
+          <p className="mt-2.5 font-sans font-light text-white/95 text-[12.5px] sm:text-[14px] md:text-[15px] tracking-[0.02em] leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] max-w-[540px] mx-auto">
+            18 Luxury AC Swiss Tents in Sam Sand Dunes — Camel &amp; Jeep Safari, Folk Dance &amp; Bonfire.
           </p>
         </div>
       </div>
 
-      {/* =========================================================
-          EXPLORE CUE (Minimal bottom scroll indicator)
-          ========================================================= */}
-      <a
-        href="#about"
-        aria-label="Scroll to About"
-        className="
-          absolute
-          z-30
-          bottom-4
-          sm:bottom-5
-          left-1/2
-          -translate-x-1/2
-
-          flex
-          flex-col
-          items-center
-          gap-1.5
-
-          text-white/85
-          hover:text-white
-
-          transition-colors
-          duration-300
-
-          cursor-pointer
-        "
-      >
-        <span
-          className="
-            font-sans
-            text-[8px]
-            sm:text-[9px]
-            tracking-[0.28em]
-            uppercase
-            font-light
-            drop-shadow-[0_1px_5px_rgba(0,0,0,0.8)]
-          "
+      {/* Clean Light Quick Enquiry Bar (nkdesertcamp.com style in our theme) */}
+      <div className="relative z-20 w-full px-4 sm:px-6 pb-6 sm:pb-8">
+        <form
+          onSubmit={handleQuickEnquiry}
+          className="mx-auto max-w-[1140px] rounded-xl border border-[#C99A5B]/35 bg-[#FAF5EC]/95 backdrop-blur-md p-3.5 sm:p-4 shadow-[0_14px_40px_rgba(36,28,23,0.18)]"
         >
-          EXPLORE
-        </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div>
+              <label className="block font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8A6A4A] mb-1">
+                Your Name
+              </label>
+              <input
+                type="text"
+                placeholder="Enter name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full rounded-lg border border-[#C99A5B]/30 bg-white px-3 py-2 font-sans text-[12.5px] text-[#241C17] outline-none focus:border-[#C99A5B]"
+              />
+            </div>
 
-        <div
-          className="
-            w-[1px]
-            h-4
-            sm:h-5
-            bg-gradient-to-b
-            from-white/90
-            to-transparent
-          "
-        />
-      </a>
+            <div>
+              <label className="block font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8A6A4A] mb-1">
+                Check-In Date
+              </label>
+              <input
+                type="date"
+                value={checkIn}
+                onChange={(e) => setCheckIn(e.target.value)}
+                className="w-full rounded-lg border border-[#C99A5B]/30 bg-white px-3 py-2 font-sans text-[12.5px] text-[#241C17] outline-none focus:border-[#C99A5B]"
+              />
+            </div>
 
-      {/* Subtle bottom edge line */}
-      <div
-        className="
-          absolute
-          inset-x-0
-          bottom-0
-          z-40
-          pointer-events-none
-          border-b
-          border-[#C99A5B]/20
-        "
-        style={{
-          borderBottomLeftRadius: `${radius}px`,
-          borderBottomRightRadius: `${radius}px`,
-        }}
-      />
+            <div>
+              <label className="block font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8A6A4A] mb-1">
+                Swiss Tent Type
+              </label>
+              <select
+                value={tentType}
+                onChange={(e) => setTentType(e.target.value)}
+                className="w-full rounded-lg border border-[#C99A5B]/30 bg-white px-3 py-2 font-sans text-[12.5px] text-[#241C17] outline-none focus:border-[#C99A5B]"
+              >
+                <option value="Luxury AC Tent (Mini Fridge)">Luxury AC + Mini Fridge (10 Tents)</option>
+                <option value="Classic AC Swiss Tent">Classic AC Tent (8 Tents)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8A6A4A] mb-1">
+                Mobile Number
+              </label>
+              <input
+                type="tel"
+                placeholder="+91 98..."
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full rounded-lg border border-[#C99A5B]/30 bg-white px-3 py-2 font-sans text-[12.5px] text-[#241C17] outline-none focus:border-[#C99A5B]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-[#C99A5B] hover:bg-[#A95F3D] text-white py-2.5 px-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer"
+            >
+              Check Availability
+            </button>
+          </div>
+        </form>
+      </div>
     </section>
   );
 }

@@ -1,65 +1,67 @@
 import { SEO } from '../components/common/SEO';
 import { Hero } from '../components/home/Hero';
 import { Intro } from '../components/home/Intro';
-import { ActivitiesSection } from '../components/home/ActivitiesSection';
-import { PackagesSection } from '../components/home/PackagesSection';
-import { CarRental } from '../components/home/CarRental';
 import { RoomsSection } from '../components/home/RoomsSection';
+import { BookingPartnersCarousel } from '../components/home/BookingPartnersCarousel';
+import { CulturalEveningSection } from '../components/home/CulturalEveningSection';
+import { ActivitiesSection } from '../components/home/ActivitiesSection';
 import { Gallery } from '../components/home/Gallery';
 import { FinalCTA } from '../components/home/FinalCTA';
+import { RESORT } from '../config/resort';
 
 export function Home() {
   const homeJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Hotel',
-    'name': 'Hotel Vasudha Heritage Jaisalmer',
-    'description': 'Luxury hotel rooms, authentic Sam sand dunes desert camp, camel & jeep safari, and private car rental in Jaisalmer, Rajasthan.',
-    'url': 'https://hotelvasudhaheritage.com',
-    'telephone': '+91-7734862004',
-    'email': 'hotelvasudhaheritage@gmail.com',
-    'priceRange': '₹2,500 - ₹25,000',
-    'address': {
+    '@type': ['Resort', 'Campground', 'LodgingBusiness'],
+    name: RESORT.name,
+    description:
+      'Velvet Sand Resort at Sam Sand Dunes, Jaisalmer offers 18 AC Swiss Tents (10 with Mini Fridge and 8 Classic AC Tents), camel & jeep safari, folk dance, bonfire, and Rajasthani dining.',
+    url: RESORT.domain,
+    telephone: '+91-9587268024',
+    email: RESORT.email,
+    numberOfRooms: 18,
+    address: {
       '@type': 'PostalAddress',
-      'streetAddress': 'A-154, Laxmi Chand Sanwal Colony, District court Road',
-      'addressLocality': 'Jaisalmer',
-      'addressRegion': 'Rajasthan',
-      'postalCode': '345001',
-      'addressCountry': 'IN'
-    }
+      streetAddress: 'Sam Sand Dunes, Kanoi-Sam Road',
+      addressLocality: 'Jaisalmer',
+      addressRegion: 'Rajasthan',
+      postalCode: '345001',
+      addressCountry: 'IN',
+    },
   };
 
   return (
     <div className="bg-[#F7F2E8] text-[#241C17] overflow-hidden">
       <SEO
-        title="Hotel Vasudha Heritage Jaisalmer | Luxury Hotel, Desert Camp & Car Rental"
-        description="Experience Jaisalmer with Hotel Vasudha Heritage: refined heritage rooms, royal Sam sand dunes desert camp, thrilling jeep & camel safari, and 24/7 private car rental."
-        keywords="Hotel Vasudha Heritage, Jaisalmer hotel, desert camp Jaisalmer, Sam sand dunes camp, Jaisalmer tour packages, car rental Jaisalmer, Thar desert safari, camel safari Jaisalmer"
-        canonical="https://hotelvasudhaheritage.com/"
+        title="Velvet Sand Resort | Luxury Desert Camp in Sam Sand Dunes, Jaisalmer"
+        description="Stay at Velvet Sand Resort, Sam Sand Dunes, Jaisalmer. 18 AC Swiss Tents (10 with Mini Fridge & 8 Classic AC Tents), camel & jeep safari, Kalbeliya folk dance, and bonfire."
+        keywords="Velvet Sand Resort, Sam Sand Dunes camp, Jaisalmer desert camp, AC Swiss tent Jaisalmer, camel safari Sam Sand Dunes, jeep safari Jaisalmer"
+        canonical={`${RESORT.domain}/`}
         jsonLd={homeJsonLd}
       />
-      {/* 1. Cinematic Desert Hero */}
+
+      {/* 1. Hero Banner + Quick Booking Bar */}
       <Hero />
 
-      {/* 2. Editorial Brand Introduction */}
+      {/* 2. Relax In Our Camp (About) */}
       <Intro />
 
-      {/* 3. Jaisalmer Tour – Our Activities Grid */}
-      <ActivitiesSection />
-
-      {/* 4. Signature Holiday Packages */}
-      <PackagesSection />
-
-      {/* 5. Car Rental & Chauffeur Fleet */}
-      <CarRental />
-
-      {/*6. Rooms Section */}
+      {/* 3. Our 18 AC Swiss Tents (10 Mini Fridge + 8 Classic AC) */}
       <RoomsSection />
 
-      {/* 8. Asymmetric Visual Gallery */}
+      {/* 4. Book Online Partners Carousel (Agoda, Booking.com, MakeMyTrip, etc.) */}
+      <BookingPartnersCarousel />
+
+      {/* 5. Best Entertainment Camp (Folk Dance & Bonfire) */}
+      <CulturalEveningSection />
+
+      {/* 6. Desert Safaris & Activities */}
+      <ActivitiesSection />
+
+      {/* 7. Camp Visual Gallery */}
       <Gallery />
 
-
-      {/* 10. Final Cinematic Booking CTA */}
+      {/* 8. Final Desert CTA */}
       <FinalCTA />
     </div>
   );

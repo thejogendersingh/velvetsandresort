@@ -13,57 +13,52 @@ import packageLuxuryImg from '../assets/places/package-luxury.webp';
 
 const categories = [
   {
-    tier: 'BASIC',
-    name: 'Vasudha Essential Jaisalmer Package',
-    idealFor: 'Budget travellers and short weekend explorers',
-    price: '₹18,000/-',
-    period: 'per couple',
+    tier: 'CLASSIC',
+    name: 'Velvet Sand Classic Desert Camp',
+    idealFor: 'Couples & budget travellers seeking authentic Sam Sand Dunes camp stay',
+    price: 'Enquire Now',
+    period: 'Classic AC Tent (8 Tents)',
     image: packageEssentialImg,
     inclusions: [
-      'Hotel / Desert Camp Stay',
-      'Basic Jaisalmer Sightseeing',
-      'Breakfast & Rajasthani Dinner',
-      'Railway Station / Hotel Pickup & Drop',
-      'Selected Desert Activities & Sunset',
-    ],
-  },
-  {
-    tier: 'PREMIUM',
-    name: 'Vasudha Premium Jaisalmer Experience',
-    idealFor: 'Mid-range travellers seeking comfort, safaris & private car',
-    price: '₹21,000/-',
-    period: 'per couple',
-    badge: 'MOST POPULAR',
-    image: packagePremiumImg,
-    inclusions: [
-      'Hotel Stay + Desert Camp Stay',
-      'Full Jaisalmer City Tour (Fort & Havelis)',
-      'Kuldhara Haunted Heritage Village Visit',
-      'Camel Safari & Thrilling Jeep Safari on Dunes',
-      'Rajasthani Folk Dance & Cultural Program',
-      'Breakfast & Traditional Rajasthani Dinner',
-      'Private Dedicated AC Car Included',
-      'Railway Station / Airport Pickup & Drop',
+      'Classic AC Swiss Tent Stay (No Mini Fridge)',
+      'Traditional Welcome (Tikka & Aarti)',
+      'Sunset Camel Safari on Sam Sand Dunes',
+      'Kalbeliya Folk Dance & Bonfire Night',
+      'Evening Snacks, Rajasthani Dinner & Breakfast',
     ],
   },
   {
     tier: 'LUXURY',
-    name: 'Vasudha Royal Jaisalmer Experience',
-    idealFor: 'Full VIP experience with Indo-Pak Border & Luxury Camps',
-    price: '₹25,000/-',
-    period: 'per couple',
+    name: 'Velvet Sand Luxury Mini-Fridge Camp',
+    idealFor: 'Guests seeking AC Swiss Tent with Mini Fridge & Jeep Safari',
+    price: 'Most Popular',
+    period: 'Luxury AC + Mini Fridge (10 Tents)',
+    badge: 'MOST POPULAR',
+    image: packagePremiumImg,
+    inclusions: [
+      'Luxury AC Swiss Tent with Mini Fridge',
+      'Sunset Camel Safari & 4x4 Jeep Dune Bashing',
+      'Live Kalbeliya Folk Dance & Cultural Program',
+      'Bonfire, Evening Tea/Snacks & Rajasthani Dinner',
+      'Morning Breakfast & Sunrise Dune View',
+      'Private Sit-Out & Camp Hospitality',
+    ],
+  },
+  {
+    tier: 'ROYAL COMBO',
+    name: 'Royal Sam Dunes & Jaisalmer Tour',
+    idealFor: 'Complete Thar Desert Camp + Jaisalmer Sightseeing Experience',
+    price: 'Custom Quote',
+    period: '2 Nights / 3 Days',
     badge: 'ROYAL VIP',
     image: packageLuxuryImg,
     inclusions: [
-      'Premium Heritage Hotel Stay + Luxury Desert Camp',
-      'Complete City Sightseeing (Fort, Patwon, Nathmal, Gadisar)',
-      'Tanot Mata Temple & Longewala War Border Tour',
-      'Kuldhara Village & Scenic Desert Photography Stops',
+      'Luxury AC Swiss Tent (With Mini Fridge)',
+      'Jaisalmer Fort, Patwon Haveli & Gadisar Lake',
+      'Kuldhara Haunted Village & Desert National Park',
       'Camel Safari, Jeep Safari & Sunset Dune Experience',
       'Cultural & Kalbelia Folk Dance Show with Bonfire',
-      'Gourmet Rajasthani Dinners & Daily Breakfasts',
-      'Dedicated Private AC Car for Whole Tour',
-      'Railway Station / Airport VIP Pickup & Drop',
+      'Rajasthani Buffet Dinners & Daily Breakfasts',
     ],
   },
 ];
@@ -78,25 +73,25 @@ export function ToursPage() {
     'description': 'Complete Jaisalmer tour packages, Sam sand dunes luxury desert camp stay, camel safari, 4x4 jeep dune bashing, cultural folk program, and Tanot Mata Longewala border tour.',
     'touristType': 'Couples, Families, Adventure Travellers',
     'provider': {
-      '@type': 'TravelAgency',
-      'name': 'Hotel Vasudha Heritage Tours',
-      'url': 'https://hotelvasudhaheritage.com/tour',
-      'telephone': '+91-7734862004'
+      '@type': 'Resort',
+      'name': 'Velvet Sand Resort',
+      'url': 'https://velvetsandresort.com/tour',
+      'telephone': '+91-9587268024'
     },
     'offers': [
-      { '@type': 'Offer', 'name': 'Vasudha Essential Jaisalmer Package', 'price': '18000', 'priceCurrency': 'INR' },
-      { '@type': 'Offer', 'name': 'Vasudha Premium Jaisalmer Experience', 'price': '21000', 'priceCurrency': 'INR' },
-      { '@type': 'Offer', 'name': 'Vasudha Royal Jaisalmer Experience', 'price': '25000', 'priceCurrency': 'INR' }
+      { '@type': 'Offer', 'name': 'Velvet Sand Classic Desert Camp' },
+      { '@type': 'Offer', 'name': 'Velvet Sand Luxury Mini-Fridge Camp' },
+      { '@type': 'Offer', 'name': 'Royal Sam Dunes & Jaisalmer Tour' }
     ]
   };
 
   return (
     <div className="pt-28 pb-20 bg-[#FAF7F2] min-h-screen text-[#241C17]">
       <SEO
-        title="Jaisalmer Tour Packages & Sam Desert Camp | Hotel Vasudha Heritage"
-        description="Book all-inclusive Jaisalmer tour packages, Sam sand dunes luxury desert camp stay, camel safari, jeep dune bashing, and Tanot-Longewala border tour. From ₹18,000 per couple."
-        keywords="Jaisalmer tour packages, Sam desert camp, desert safari Jaisalmer, camel ride Jaisalmer, Tanot Longewala tour, Jaisalmer packages, jaisalmer trip"
-        canonical="https://hotelvasudhaheritage.com/tour"
+        title="Desert Safari & Camp Packages | Velvet Sand Resort Jaisalmer"
+        description="Book Sam Sand Dunes desert camp packages, AC Swiss Tents, camel safari, jeep dune bashing, and Jaisalmer tours at Velvet Sand Resort."
+        keywords="Jaisalmer desert camp packages, Sam Sand Dunes safari, Velvet Sand Resort packages, camel ride Jaisalmer, jeep safari Jaisalmer"
+        canonical="https://velvetsandresort.com/tour"
         jsonLd={tourJsonLd}
       />
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12">
@@ -117,7 +112,7 @@ export function ToursPage() {
           <div className="inline-flex items-center gap-2 mb-3 bg-[#FAF5EC] border border-[#C99A5B]/30 px-4 py-1.5 rounded-full">
             <span className="w-2 h-2 rounded-full bg-[#C99A5B]" />
             <span className="font-sans text-[10px] font-semibold tracking-[0.25em] text-[#8A6A4A] uppercase">
-              HOTEL VASUDHA HERITAGE · TOURS &amp; PACKAGES
+              VELVET SAND RESORT · SAFARI &amp; PACKAGES
             </span>
           </div>
 
@@ -224,13 +219,13 @@ export function ToursPage() {
                 </div>
 
                 <a
-                  href={`https://wa.me/917734862004?text=Hello%20Hotel%20Vasudha%20Heritage%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(
+                  href={`https://wa.me/919587268024?text=Hello%20Velvet%20Sand%20Resort%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(
                     cat.name
-                  )}%20(${encodeURIComponent(cat.price)}).`}
+                  )}.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl font-sans text-[11px] font-bold tracking-widest uppercase transition-all ${
-                    cat.tier === 'PREMIUM'
+                    cat.tier === 'LUXURY'
                       ? 'bg-[#C99A5B] hover:bg-[#B88A4E] text-white shadow-md'
                       : 'bg-[#241C17] hover:bg-[#C99A5B] text-white'
                   }`}
@@ -260,7 +255,7 @@ export function ToursPage() {
               </div>
 
               <a
-                href="https://wa.me/917734862004?text=Hello%20Hotel%20Vasudha%20Heritage%2C%20I%20want%20to%20book%20the%201%20Night%20Desert%20Tour%20Package."
+                href="https://wa.me/919587268024?text=Hello%20Velvet%20Sand%20Resort%2C%20I%20want%20to%20book%20the%201%20Night%20Desert%20Tour%20Package."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#241C17] hover:bg-[#C99A5B] text-white px-6 py-3 rounded-xl font-sans text-[11px] font-bold tracking-widest uppercase transition-colors shrink-0"
@@ -362,7 +357,7 @@ export function ToursPage() {
               </div>
 
               <a
-                href="https://wa.me/917734862004?text=Hello%20Hotel%20Vasudha%20Heritage%2C%20I%20want%20to%20book%20the%202%20Nights%20/%203%20Days%20Complete%20Jaisalmer%20Tour%20Package."
+                href="https://wa.me/919587268024?text=Hello%20Velvet%20Sand%20Resort%2C%20I%20want%20to%20book%20the%202%20Nights%20/%203%20Days%20Complete%20Jaisalmer%20Tour%20Package."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#241C17] hover:bg-[#C99A5B] text-white px-6 py-3 rounded-xl font-sans text-[11px] font-bold tracking-widest uppercase transition-colors shrink-0"

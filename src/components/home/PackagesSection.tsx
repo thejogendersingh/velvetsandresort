@@ -4,66 +4,68 @@ import packageEssentialImg from '../../assets/package-essential.webp';
 import packagePremiumImg from '../../assets/places/package-premium.webp';
 import packageLuxuryImg from '../../assets/places/package-luxury.webp';
 
-const categories = ['ALL', 'BASIC', 'PREMIUM', 'LUXURY'];
+import { RESORT, getWhatsAppUrl } from '../../config/resort';
+
+const categories = ['ALL', 'CLASSIC', 'LUXURY', 'ROYAL COMBO'];
 
 const packages = [
   {
-    category: 'BASIC',
+    category: 'CLASSIC',
     number: '01',
-    tag: 'BASIC · BUDGET-FRIENDLY TOUR',
-    title: 'Vasudha Essential Jaisalmer Package',
-    price: '₹18,000/-',
-    priceNote: 'Per Couple (2 Persons) · Essential Inclusions',
-    highlight: 'Ideal for Couples & Budget Travellers',
+    tag: '1 NIGHT / 2 DAYS · CLASSIC AC TENT',
+    title: 'Velvet Sand Classic Desert Camp',
+    price: 'Enquire Now',
+    priceNote: 'Classic AC Swiss Tent · 8 Tents Available',
+    highlight: 'Ideal for Couples & Budget Desert Travellers',
     inclusions: [
-      'Hotel / Desert Camp Stay',
-      'Basic City Sightseeing',
-      'Daily Breakfast & Dinner',
-      'Pickup & Drop (Railway Station / Hotel)',
-      'Selected Desert Activities & Sunset',
-      'Assistance for Jaisalmer Tours & Desert Safari',
+      'Classic AC Swiss Tent Stay (No Mini Fridge)',
+      'Traditional Welcome (Tikka & Aarti)',
+      'Sunset Camel Safari on Sam Sand Dunes',
+      'Kalbeliya Folk Dance, DJ & Bonfire Night',
+      'Evening Snacks, Rajasthani Dinner & Breakfast',
+      'Ample Camp Parking & 24/7 Caretaker',
     ],
     images: [packageEssentialImg],
-    wa: 'https://wa.me/917734862004?text=Hello%20Hotel%20Vasudha%20Heritage%2C%20I%20am%20interested%20in%20the%20Vasudha%20Essential%20Jaisalmer%20Package%20(%E2%82%B918%2C000%20per%20couple).',
-  },
-  {
-    category: 'PREMIUM',
-    number: '02',
-    tag: 'PREMIUM · MID-RANGE EXPERIENCE',
-    title: 'Vasudha Premium Jaisalmer Experience',
-    price: '₹21,000/-',
-    priceNote: 'Per Couple (2 Persons) · Hotel + Desert + Car',
-    highlight: 'Most Popular · Best Balance of Comfort & Adventure',
-    inclusions: [
-      'Hotel Stay + Sam Desert Camp Stay',
-      'Full Jaisalmer City Tour & Kuldhara Village',
-      'Camel Safari & Thrilling Jeep Safari',
-      'Rajasthani Folk Dance & Cultural Program',
-      'Breakfast & Rajasthani Dinner Included',
-      'Private Dedicated Car Included with Pickup & Drop',
-    ],
-    images: [packagePremiumImg],
-    wa: 'https://wa.me/917734862004?text=Hello%20Hotel%20Vasudha%20Heritage%2C%20I%20am%20interested%20in%20the%20Vasudha%20Premium%20Jaisalmer%20Experience%20(%E2%82%B921%2C000%20per%20couple).',
-    badge: 'POPULAR',
+    wa: getWhatsAppUrl(`Hello ${RESORT.name}, I am interested in the Velvet Sand Classic Desert Camp (1N/2D) package.`),
   },
   {
     category: 'LUXURY',
-    number: '03',
-    tag: 'LUXURY · ROYAL VIP EXPERIENCE',
-    title: 'Vasudha Royal Jaisalmer Experience',
-    price: '₹25,000/-',
-    priceNote: 'Per Couple (2 Persons) · Complete VIP All-Inclusive',
-    highlight: 'Ultimate Jaisalmer, Desert & IndoPak Border Circuit',
+    number: '02',
+    tag: '1 NIGHT / 2 DAYS · LUXURY AC + MINI FRIDGE',
+    title: 'Velvet Sand Luxury Mini-Fridge Camp',
+    price: 'Most Popular',
+    priceNote: 'Luxury AC Swiss Tent with Mini Fridge · 10 Tents Available',
+    highlight: 'Most Popular · Extra Comfort with In-Tent Mini Fridge',
     inclusions: [
-      'Premium Hotel Stay & Luxury Desert Camp',
-      'Complete City Sightseeing (Fort, Patwon Haveli, Gadisar)',
-      'Tanot Mata Temple & Longewala War Border Tour',
-      'Kuldhara Haunted Village & Desert Photo Stops',
-      'Camel Safari, Jeep Safari, Sunset & Kalbelia Dance',
-      'Private AC Car Throughout + Airport / Station Transfers',
+      'Luxury AC Swiss Tent with Mini Fridge',
+      'Sunset Camel Safari & Thrilling Jeep Dune Bashing',
+      'Live Kalbeliya Folk Dance & Cultural Evening',
+      'Bonfire, Evening Tea/Snacks & Buffet Dinner',
+      'Morning Breakfast & Sunrise Dune View',
+      'Dedicated Hospitality & Room Service',
+    ],
+    images: [packagePremiumImg],
+    wa: getWhatsAppUrl(`Hello ${RESORT.name}, I am interested in the Velvet Sand Luxury Mini-Fridge Camp (1N/2D) package.`),
+    badge: 'POPULAR',
+  },
+  {
+    category: 'ROYAL COMBO',
+    number: '03',
+    tag: '2 NIGHTS / 3 DAYS · CAMP + JAISALMER TOUR',
+    title: 'Royal Sam Dunes & Jaisalmer Tour',
+    price: 'Custom Quote',
+    priceNote: 'Luxury AC Swiss Tent + Complete Desert & City Experience',
+    highlight: 'Complete Thar Desert, Kuldhara & Fort Experience',
+    inclusions: [
+      'Luxury AC Swiss Tent (With Mini Fridge)',
+      'Jeep Safari, Camel Safari & Sunset Photo Stops',
+      'Kuldhara Haunted Village & Desert National Park',
+      'Jaisalmer Fort, Patwon Haveli & Gadisar Lake',
+      'All Meals (Rajasthani Dinner & Daily Breakfast)',
+      'Cultural Folk Night & Private Bonfire Seating',
     ],
     images: [packageLuxuryImg],
-    wa: 'https://wa.me/917734862004?text=Hello%20Hotel%20Vasudha%20Heritage%2C%20I%20am%20interested%20in%20the%20Vasudha%20Royal%20Jaisalmer%20Experience%20(%E2%82%B925%2C000%20per%20couple).',
+    wa: getWhatsAppUrl(`Hello ${RESORT.name}, I am interested in the Royal Sam Dunes & Jaisalmer Tour (2N/3D) package.`),
     badge: 'ROYAL VIP',
   },
 ];
@@ -142,7 +144,7 @@ export function PackagesSection() {
               mb-2
             "
           >
-            HOTEL VASUDHA HERITAGE · PACKAGES
+            {RESORT.name.toUpperCase()} · CAMP PACKAGES
           </span>
 
           <h2

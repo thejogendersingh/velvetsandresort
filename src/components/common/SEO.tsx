@@ -14,7 +14,7 @@ export function SEO({
   description,
   keywords,
   canonical,
-  ogImage = 'https://hotelvasudhaheritage.com/og-image.jpg',
+  ogImage = 'https://velvetsandresort.com/og-image.jpg',
   jsonLd,
 }: SEOProps) {
   useEffect(() => {

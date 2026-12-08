@@ -8,12 +8,12 @@
   --color-terracotta: #A95F3D;
   --color-olive: #4E5138;
   --color-dark-text: #241C17;
-  
+
   --color-brand-gold: #C99A5B;
   --color-brand-sandstone: #E8D3AE;
   --color-brand-ivory: #F7F2E8;
   --color-brand-charcoal: #241C17;
-  
+
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 }
@@ -30,7 +30,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
     font-weight: 400;
@@ -38,3 +38,11 @@
   }
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

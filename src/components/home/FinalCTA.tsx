@@ -1,36 +1,38 @@
 import {
-  BedDouble,
+  Tent,
   Compass,
-  Car,
+  Flame,
   ArrowUpRight,
 } from 'lucide-react';
 
-import desertCampImg from '../../assets/desert-camp.webp';
+import desertCampImg from '../../assets/places/velvet-folk-dance.jpg';
+import { RESORT, getWhatsAppUrl } from '../../config/resort';
 
 const services = [
   {
-    icon: BedDouble,
-    title: 'Stay',
-    description: 'Heritage rooms & suites',
-    href: '/hotel',
+    icon: Tent,
+    title: '18 AC Swiss Tents',
+    description: '10 with Mini Fridge & 8 Classic AC',
+    href: '#stay',
   },
   {
     icon: Compass,
-    title: 'Tours',
-    description: 'Desert & Jaisalmer experiences',
-    href: '/tour',
+    title: 'Desert Safari',
+    description: 'Camel & Jeep dune bashing',
+    href: '#experiences',
   },
   {
-    icon: Car,
-    title: 'Car Rental',
-    description: 'Comfortable travel across Rajasthan',
-    href: '/car-rental',
+    icon: Flame,
+    title: 'Cultural Evening',
+    description: 'Folk dance, bonfire & dinner',
+    href: '#entertainment',
   },
 ];
 
 export function FinalCTA() {
-  const whatsappLink =
-    'https://wa.me/917734862004?text=Hello,%20I%20would%20like%20to%20plan%20my%20complete%20Jaisalmer%20trip%20(Stay%20+%20Tours%20+%20Car%20Rental).';
+  const whatsappLink = getWhatsAppUrl(
+    `Hello ${RESORT.name}, I would like to book an AC Swiss Tent & Desert Camp Package at Sam Sand Dunes, Jaisalmer.`
+  );
 
   return (
     <section
@@ -161,8 +163,8 @@ export function FinalCTA() {
             sm:text-[13px]
           "
         >
-          Everything you need for a seamless Jaisalmer experience,
-          thoughtfully brought together by Hotel Vasudha Heritage.
+          Everything you need for an unforgettable Sam Sand Dunes desert camp
+          experience, brought together by Velvet Sand Resort.
         </p>
 
         {/* =====================================================

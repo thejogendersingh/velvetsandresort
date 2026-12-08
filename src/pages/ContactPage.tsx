@@ -1,62 +1,63 @@
 import { Phone, Mail, MapPin, MessageCircle, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/common/SEO';
+import { RESORT, getWhatsAppUrl } from '../config/resort';
 
 const services = [
-  '🚗 Car Rental & Chauffeur Services',
-  '🏨 Jaisalmer Hotel Stay & Suites',
-  '🏜️ Sam Desert Camp Stay',
-  '🐪 Camel & Jeep Safari on Sand Dunes',
-  '📍 Jaisalmer City Sightseeing (Fort & Havelis)',
-  '🇮🇳 Tanot Mata – Longewala Border Tour',
-  '🚉 Railway Station Pickup & Drop',
-  '✈️ Airport Pickup & Drop',
-  '🧳 Customized Jaisalmer Tour Packages',
+  '⛺ 18 AC Swiss Tents at Sam Sand Dunes',
+  '❄️ 10 Luxury AC Tents with Mini Fridge',
+  '🌬️ 8 Classic AC Swiss Tents (No Fridge)',
+  '🐪 Sunset & Sunrise Camel Safari',
+  '🚙 4x4 Jeep Dune Bashing Safari',
+  '🔥 Kalbeliya Folk Dance & Bonfire Night',
+  '🍽️ Authentic Rajasthani Buffet Dinner & Breakfast',
+  '📍 Kuldhara, Jaisalmer Fort & Sightseeing Tours',
+  '👨‍👩‍👧‍👦 Couple, Family & Group Camp Bookings',
 ];
 
 export function ContactPage() {
-  const whatsappNumber = '+91 77348 62004';
-  const whatsappUrl =
-    'https://wa.me/917734862004?text=Hello%20Hotel%20Vasudha%20Heritage%2C%20I%20would%20like%20to%20plan%20my%20Jaisalmer%20trip%20(Stay%20%2B%20Tours%20%2B%20Car%20Rental).';
+  const whatsappNumber = RESORT.phoneDisplay;
+  const whatsappUrl = getWhatsAppUrl(
+    `Hello ${RESORT.name}, I would like to book an AC Swiss Tent at Sam Sand Dunes, Jaisalmer.`
+  );
 
-  const mapQuery =
-    'A-154, Laxmi Chand Sanwal Colony, District court Road, Jaisalmer, Rajasthan – 345001';
+  const mapQuery = RESORT.fullAddress;
   const mapEmbedUrl =
     'https://www.google.com/maps?q=' + encodeURIComponent(mapQuery) + '&output=embed';
 
   const contactJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    'name': 'Contact Hotel Vasudha Heritage Jaisalmer',
-    'description': 'Contact Hotel Vasudha Heritage for room reservations, Sam sand dunes luxury desert camp bookings, jeep & camel safari, and car rental service in Jaisalmer.',
-    'url': 'https://hotelvasudhaheritage.com/contact',
-    'mainEntity': {
-      '@type': 'LocalBusiness',
-      'name': 'Hotel Vasudha Heritage',
-      'telephone': '+91-7734862004',
-      'email': 'hotelvasudhaheritage@gmail.com',
-      'address': {
+    name: `Contact ${RESORT.name}`,
+    description:
+      'Contact Velvet Sand Resort at Sam Sand Dunes, Jaisalmer for AC Swiss Tent bookings, camel & jeep safari, and desert camp packages.',
+    url: `${RESORT.domain}/contact`,
+    mainEntity: {
+      '@type': 'Resort',
+      name: RESORT.name,
+      telephone: '+91-9587268024',
+      email: RESORT.email,
+      address: {
         '@type': 'PostalAddress',
-        'streetAddress': 'A-154, Laxmi Chand Sanwal Colony, District court Road',
-        'addressLocality': 'Jaisalmer',
-        'addressRegion': 'Rajasthan',
-        'postalCode': '345001',
-        'addressCountry': 'IN'
-      }
-    }
+        streetAddress: 'Sam Sand Dunes, Kanoi-Sam Road',
+        addressLocality: 'Jaisalmer',
+        addressRegion: 'Rajasthan',
+        postalCode: '345001',
+        addressCountry: 'IN',
+      },
+    },
   };
 
   return (
     <div className="pt-28 pb-20 bg-[#FAF7F2] min-h-screen text-[#241C17]">
       <SEO
-        title="Contact Hotel Vasudha Heritage Jaisalmer | Stay, Tours & Taxi Bookings"
-        description="Book your Jaisalmer stay, Sam desert camp, and car rental. Call or WhatsApp +91 77348 62004 or visit us at A-154, Laxmi Chand Sanwal Colony, District Court Road, Jaisalmer."
-        keywords="contact hotel vasudha heritage, Jaisalmer hotel booking, desert camp booking Jaisalmer, taxi booking Jaisalmer, Jaisalmer hotel phone number"
-        canonical="https://hotelvasudhaheritage.com/contact"
+        title={`Contact ${RESORT.name} | Sam Sand Dunes, Jaisalmer`}
+        description="Book 18 AC Swiss Tents at Velvet Sand Resort, Sam Sand Dunes, Jaisalmer. Call or WhatsApp +91 95872 68024 or email velvetsandresort@gmail.com."
+        keywords="contact velvet sand resort, Sam Sand Dunes camp booking, Jaisalmer Swiss tent booking, desert camp phone number Jaisalmer"
+        canonical={`${RESORT.domain}/contact`}
         jsonLd={contactJsonLd}
       />
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12">
-
         {/* Back Link */}
         <div className="mb-6">
           <Link
@@ -78,16 +79,15 @@ export function ContactPage() {
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#241C17] font-normal leading-tight">
-            Contact Hotel Vasudha Heritage
+            Contact {RESORT.name}
           </h1>
           <p className="mt-3 font-sans text-[13.5px] text-[#666] leading-relaxed">
-            Complete Jaisalmer Travel Solution – Tour Packages, Hotel &amp; Desert Stay, Car Rental &amp; Taxi Service. We are here to plan your perfect Rajasthan journey.
+            Sam Sand Dunes, Jaisalmer, Rajasthan — 18 AC Swiss Tents (10 with Mini Fridge &amp; 8 Classic AC Tents), Camel &amp; Jeep Safaris, and Cultural Desert Evenings.
           </p>
         </div>
 
         {/* 2-Column Info & Services */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-
           {/* Left: Contact Info Cards */}
           <div className="lg:col-span-5 space-y-5">
             <div className="bg-white rounded-2xl border border-[#E8DFC8] p-6 shadow-sm">
@@ -108,7 +108,7 @@ export function ContactPage() {
                     {whatsappNumber}
                   </a>
                   <p className="font-sans text-[11px] text-gray-500 mt-1">
-                    Available 24/7 for instant trip planning &amp; booking support.
+                    Available 24/7 for instant tent availability &amp; safari bookings.
                   </p>
                 </div>
               </div>
@@ -124,13 +124,13 @@ export function ContactPage() {
                     EMAIL ASSISTANCE
                   </span>
                   <a
-                    href="mailto:hotelvasudhaheritage@gmail.com"
+                    href={`mailto:${RESORT.email}`}
                     className="font-sans text-[14px] font-semibold text-[#241C17] hover:text-[#C99A5B] transition-colors"
                   >
-                    hotelvasudhaheritage@gmail.com
+                    {RESORT.email}
                   </a>
                   <p className="font-sans text-[11px] text-gray-500 mt-1">
-                    Send us your group inquiry, corporate tour or custom travel request.
+                    Send us your group booking, family stay, or custom desert package inquiry.
                   </p>
                 </div>
               </div>
@@ -143,10 +143,10 @@ export function ContactPage() {
                 </div>
                 <div>
                   <span className="block font-sans text-[9px] font-bold tracking-widest uppercase text-[#8A6A4A] mb-1">
-                    HERITAGE LOCATION
+                    CAMP LOCATION
                   </span>
                   <p className="font-sans text-[13px] text-[#241C17] font-medium leading-relaxed">
-                    A-154, Laxmi Chand Sanwal Colony, District court Road, Jaisalmer, Rajasthan – 345001
+                    {RESORT.fullAddress}
                   </p>
                 </div>
               </div>
@@ -170,7 +170,7 @@ export function ContactPage() {
                 WHAT WE OFFER
               </span>
               <h3 className="font-serif text-2xl text-[#241C17] font-normal mb-4">
-                Complete Jaisalmer Travel Services
+                Desert Camp &amp; Safari Experiences
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 {services.map((item, idx) => (
@@ -185,7 +185,7 @@ export function ContactPage() {
 
               <div className="rounded-xl overflow-hidden border border-[#E8DFC8] aspect-[16/9]">
                 <iframe
-                  title="Hotel Vasudha Heritage Location Map"
+                  title={`${RESORT.name} Location Map`}
                   src={mapEmbedUrl}
                   width="100%"
                   height="100%"
@@ -196,9 +196,7 @@ export function ContactPage() {
               </div>
             </div>
           </div>
-
         </div>
-
       </div>
     </div>
   );
