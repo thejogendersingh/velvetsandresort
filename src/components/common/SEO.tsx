@@ -34,6 +34,7 @@ export function SEO({
     };
 
     setMeta('description', description);
+    setMeta('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     if (keywords) setMeta('keywords', keywords);
 
     // Canonical link
@@ -59,6 +60,10 @@ export function SEO({
     setMeta('twitter:image', ogImage);
 
     // JSON-LD Structured Data
+    const existingScript = document.getElementById('page-specific-jsonld');
+    if (existingScript && existingScript.parentNode) {
+      existingScript.parentNode.removeChild(existingScript);
+    }
     let scriptTag: HTMLScriptElement | null = null;
     if (jsonLd) {
       scriptTag = document.createElement('script');

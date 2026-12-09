@@ -17,15 +17,16 @@ export function Home() {
     description:
       'Velvet Sand Resort at Sam Sand Dunes, Jaisalmer offers 18 AC Swiss Tents (10 with Mini Fridge and 8 Classic AC Tents), camel & jeep safari, folk dance, bonfire, and Rajasthani dining.',
     url: RESORT.domain,
+    image: `${RESORT.domain}/og-image.jpg`,
+    logo: `${RESORT.domain}/favicon.svg`,
     telephone: '+91-9587268024',
     email: RESORT.email,
     numberOfRooms: 18,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Sam Sand Dunes, Kanoi-Sam Road',
+      streetAddress: 'Sam Sand Dunes',
       addressLocality: 'Jaisalmer',
       addressRegion: 'Rajasthan',
-      postalCode: '345001',
       addressCountry: 'IN',
     },
   };

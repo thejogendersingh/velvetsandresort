@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Disallow: /admin/
+Disallow: /private/
+
+User-agent: Googlebot
+Allow: /
 
 Sitemap: https://velvetsandresort.com/sitemap.xml
