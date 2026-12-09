@@ -8,7 +8,7 @@ export const RESORT = {
   phoneDisplay: '+91 95872 68024',
   phoneHref: 'tel:+919587268024',
   whatsappNumber: '919587268024',
-  domain: 'https://velvetsandresort.com',
+  domain: 'https://www.velvetsandresort.com',
   inventory: {
     totalTents: 18,
     allAc: true,

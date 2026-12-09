@@ -14,7 +14,7 @@ export function SEO({
   description,
   keywords,
   canonical,
-  ogImage = 'https://velvetsandresort.com/og-image.jpg',
+  ogImage = 'https://www.velvetsandresort.com/og-image.jpg',
   jsonLd,
 }: SEOProps) {
   useEffect(() => {
