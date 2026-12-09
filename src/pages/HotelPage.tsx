@@ -1,8 +1,8 @@
 import { CheckCircle2, MessageCircle, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/common/SEO';
-import luxuryTentImg from '../assets/room.png';
-import campStayImg from '../assets/room2.png';
+import luxuryTentImg from '../assets/room.jpeg';
+import campStayImg from '../assets/room2.jpeg';
 import { RESORT, getWhatsAppUrl } from '../config/resort';
 
 const tentCategories = [

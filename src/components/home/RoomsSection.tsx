@@ -9,8 +9,8 @@ import {
   Tent,
   Wifi,
 } from 'lucide-react';
-import luxuryTentImg from '../../assets/room.png';
-import campStayImg from '../../assets/room2.png';
+import luxuryTentImg from '../../assets/room.jpeg';
+import campStayImg from '../../assets/room2.jpeg';
 import { RESORT, getWhatsAppUrl } from '../../config/resort';
 
 const tentCategories = [

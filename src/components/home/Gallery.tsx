@@ -1,11 +1,18 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
+const newGalleryModules = import.meta.glob<string>(
+  '../../assets/gallery (*).jpeg',
+  { eager: true, import: 'default' }
+);
 const galleryImageModules = import.meta.glob<string>(
   '../../assets/gallery/*.webp',
   { eager: true, import: 'default' }
 );
-const galleryImages = Object.values(galleryImageModules);
+const galleryImages = [
+  ...Object.values(newGalleryModules),
+  ...Object.values(galleryImageModules),
+];
 
 const galleryCaptions = [
   'Luxury Sam Desert Camp & Evening Ambience',

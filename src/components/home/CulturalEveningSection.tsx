@@ -1,6 +1,6 @@
 import { Flame, Music, UtensilsCrossed, Sparkles, ArrowUpRight } from 'lucide-react';
-import folkDanceImg from '../../assets/places/velvet-folk-dance.jpg';
-import campNightImg from '../../assets/places/hero-camp-night-desktop.webp';
+import folkDanceImg from '../../assets/Bonfire Dance Beneath Resort Lights.png';
+import campNightImg from '../../assets/places/camp-stay.webp';
 import dinnerDunesImg from '../../assets/places/dinner-dunes.webp';
 import { RESORT, getWhatsAppUrl } from '../../config/resort';
 

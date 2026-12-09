@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import camelRideImg from '../../assets/places/camel-ride.webp';
+import camelRideImg from '../../assets/places/velvet-camel-safari.jpg';
 import jeepSafariImg from '../../assets/places/jeep-safari.webp';
 import sunsetPhotoImg from '../../assets/places/sunset-photo.webp';
 import kuldharaImg from '../../assets/places/kuldhara.webp';

@@ -1,4 +1,4 @@
-import campHeroImg from '../../assets/hero-section -nioche.png';
+import campHeroImg from '../../assets/hero-section-niche.jpeg';
 import { ArrowRight, Tent, Snowflake, Compass, Flower2 } from 'lucide-react';
 
 const services = [

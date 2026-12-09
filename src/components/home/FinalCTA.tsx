@@ -5,7 +5,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 
-import desertCampImg from '../../assets/places/velvet-folk-dance.jpg';
+import desertCampImg from '../../assets/places/hero-camp-night-desktop.webp';
 import { RESORT, getWhatsAppUrl } from '../../config/resort';
 
 const services = [
